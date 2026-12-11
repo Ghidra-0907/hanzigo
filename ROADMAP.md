@@ -26,8 +26,8 @@ Dự án HanziGo được triển khai tuần tự, kiểm thử và đẩy mã 
 - [x] Hệ thống tạo/phát **Audio** nội bộ kết hợp TTS đa tốc độ và bảng thống kê thời gian học, chuỗi ngày học (streak).
 
 ## Phase 4 — Mở rộng HSK 2–6 (HSK 2.0 & HSK 3.0)
-- [ ] Mở rộng dữ liệu chuẩn hóa, đã kiểm duyệt cho **HSK 2, HSK 3, HSK 4, HSK 5 và HSK 6** (cùng kiến trúc sẵn sàng cho HSK 7–9).
-- [ ] Đảm bảo mỗi cấp từ HSK 2 đến HSK 6 đều có đủ **8 phân mục học tập** hoạt động thực tế, không dùng dữ liệu rác hay lorem ipsum.
+- [x] Mở rộng dữ liệu chuẩn hóa, đã kiểm duyệt cho **HSK 2, HSK 3, HSK 4, HSK 5 và HSK 6** (cùng kiến trúc sẵn sàng cho HSK 7–9).
+- [x] Đảm bảo mỗi cấp từ HSK 2 đến HSK 6 đều có đủ **8 phân mục học tập** hoạt động thực tế, không dùng dữ liệu rác hay lorem ipsum.
 
 ## Phase 5 — Mobile (Android & iOS) và Học Offline
 - [ ] Hoàn thiện ứng dụng di động **React Native + Expo** (`apps/mobile`) dùng chung bộ nhận diện thương hiệu và tài nguyên icon/splash.

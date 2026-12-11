@@ -1,4 +1,11 @@
-import { normalizePinyin, stripVietnameseAccents, type HskLevel, type HskVersion } from '@hanzigo/shared';
+import {
+  normalizePinyin,
+  stripVietnameseAccents,
+  type HskLevel,
+  type HskVersion,
+  type QuestionType,
+  type SectionCategory,
+} from '@hanzigo/shared';
 import type { AppDatabase } from './database.js';
 import { HSK1_CHARACTERS } from '../data/hsk1Characters.js';
 import {
@@ -10,14 +17,76 @@ import {
   type SeedGrammarEntry,
   type SeedVocabEntry,
 } from '../data/hsk1Curriculum.js';
+import { HSK_2_TO_6_BUNDLES } from '../data/hsk2to6Curriculum.js';
+
+export interface SeedReadingEntry {
+  id: string;
+  versions: HskVersion[];
+  level: HskLevel;
+  titleZh: string;
+  titleVi: string;
+  topic: string;
+  sentences: Array<{
+    chinese: string;
+    pinyin: string;
+    meaningVi: string;
+    tokens: Array<{ text: string; pinyin?: string; meaningVi?: string }>;
+  }>;
+  questions: Array<{
+    id: string;
+    promptVi: string;
+    options: Array<{ label: string; text: string; isCorrect: boolean; explanationVi?: string }>;
+  }>;
+}
+
+export interface SeedDialogueEntry {
+  id: string;
+  versions: HskVersion[];
+  level: HskLevel;
+  titleVi: string;
+  titleZh: string;
+  topic: string;
+  situationVi: string;
+  turns: Array<{
+    speaker: string;
+    roleVi: string;
+    chinese: string;
+    pinyin: string;
+    meaningVi: string;
+  }>;
+}
+
+export interface SeedExerciseEntry {
+  id: string;
+  versions: HskVersion[];
+  level: HskLevel;
+  category: 'listening' | 'test';
+  exerciseType: 'lesson_quiz' | 'level_test' | 'mock_exam';
+  titleVi: string;
+  descriptionVi: string;
+  durationMinutes: number;
+  passingScore: number;
+  questions: Array<{
+    id: string;
+    questionType: QuestionType;
+    skill: SectionCategory;
+    promptVi: string;
+    promptZh?: string;
+    promptPinyin?: string;
+    transcriptZh?: string;
+    transcriptPinyin?: string;
+    audioText?: string;
+    options: Array<{ label: string; text: string; isCorrect: boolean; explanationVi?: string }>;
+  }>;
+}
 
 export interface LevelCurriculumInput {
   level: HskLevel;
   vocabulary: SeedVocabEntry[];
   grammar: SeedGrammarEntry[];
-  readingPassages: typeof HSK1_READING_PASSAGES;
-  dialogues: typeof HSK1_DIALOGUES;
-  exercises: typeof HSK1_EXERCISES;
+  readingPassages: SeedReadingEntry[];
+  dialogues: SeedDialogueEntry[];
+  exercises: SeedExerciseEntry[];
   characters?: typeof HSK1_CHARACTERS;
 }
 
@@ -539,4 +608,11 @@ export async function seedHsk1(db: AppDatabase): Promise<void> {
     exercises: HSK1_EXERCISES,
     characters: HSK1_CHARACTERS,
   });
+}
+
+export async function seedAllHskLevels(db: AppDatabase): Promise<void> {
+  await seedHsk1(db);
+  for (const bundle of HSK_2_TO_6_BUNDLES) {
+    await seedCurriculumBundle(db, bundle);
+  }
 }
