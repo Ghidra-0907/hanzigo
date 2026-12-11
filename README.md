@@ -69,11 +69,30 @@ pnpm dev:mobile
 
 ### 4. Kiểm thử & Build Production
 ```bash
+# Kiểm tra kiểu dữ liệu TypeScript strict trên toàn bộ 4 gói
 pnpm typecheck
+
+# Chạy toàn bộ bộ kiểm thử tự động (Shared, Backend API, Web, Mobile)
 pnpm test
+
+# Build production cho Shared, Backend API và Web PWA
 pnpm build
+
+# Xuất gói ứng dụng gốc (Hermes bundle & assets) cho cả Android và iOS
 pnpm build:mobile
 ```
+
+## Tổng quan REST API chính
+
+| Nhóm | Endpoint | Mô tả |
+|---|---|---|
+| **Hệ thống & Bản quyền** | `GET /api/health`, `GET /api/metadata/sources` | Kiểm tra trạng thái CSDL & danh mục giấy phép mở. |
+| **Tài khoản** | `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`, `PATCH /api/auth/profile` | Đăng ký, đăng nhập, quản lý hồ sơ và hệ HSK ưu tiên (`2.0` / `3.0`). |
+| **Chương trình HSK** | `GET /api/hsk/levels?version=2.0\|3.0`, `GET /api/hsk/levels/:level`, `GET /api/lessons/:lessonId` | Truy xuất cấp HSK 1–6 (mở rộng 7–9) và chi tiết 8 phân mục bài học. |
+| **Từ điển & Yêu thích** | `GET /api/dictionary/search`, `GET /api/dictionary/words/:id`, `GET/POST/DELETE /api/favorites` | Tìm kiếm chữ Hán, Pinyin, tiếng Việt, từ liên quan & lịch sử tra cứu. |
+| **Flashcard & SRS** | `GET /api/flashcards/hsk`, `GET/POST /api/decks`, `GET /api/srs/overview`, `POST /api/srs/review` | Lật thẻ, tự tạo bộ thẻ và thuật toán lặp lại ngắt quãng SM-2+. |
+| **Kỹ năng & Kiểm tra** | `GET /api/audio/tone`, `GET /api/characters`, `POST /api/writing/attempts`, `POST /api/exercises/:id/submit` | Phát âm thanh thanh điệu, chấm nét viết chữ Hán & thi thử HSK tự động. |
+| **Offline & Đồng bộ** | `GET /api/offline/packs/:version/:level`, `POST /api/sync`, `GET /api/stats/dashboard` | Tải gói học Offline toàn cấp và đồng bộ 2 chiều không mất tiến độ. |
 
 ## Tài liệu kỹ thuật
 

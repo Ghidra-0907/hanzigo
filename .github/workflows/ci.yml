@@ -1,0 +1,42 @@
+name: HanziGo CI — Build & Test (Web, API, Android & iOS)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_NO_TELEMETRY: "1"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build Shared, Backend API & Web App
+        run: pnpm build
+
+      - name: Strict TypeScript Check Across All Workspaces
+        run: pnpm typecheck
+
+      - name: Run Unit & Integration Tests
+        run: pnpm test
+
+      - name: Verify Mobile Android & iOS Bundle Export
+        run: pnpm build:mobile

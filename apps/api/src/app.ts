@@ -46,9 +46,39 @@ function mapUserRow(row: Record<string, unknown>): UserProfile {
 
 export function createApp(db: AppDatabase): Express {
   const app = express();
+  app.disable('x-powered-by');
+
+  // Security Headers Middleware
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('X-XSS-Protection', '0');
+    next();
+  });
+
   app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }));
-  app.use(express.json({ limit: '2mb' }));
+  app.use(express.json({ limit: '1mb' }));
   app.use(attachOptionalAuth);
+
+  // Lightweight in-memory rate limiter for auth endpoints against brute-force attacks
+  const authRateMap = new Map<string, { count: number; resetAt: number }>();
+  const authRateGuard = (req: Request, res: Response, next: NextFunction) => {
+    const key = req.ip || 'local';
+    const now = Date.now();
+    const bucket = authRateMap.get(key);
+    if (!bucket || now > bucket.resetAt) {
+      authRateMap.set(key, { count: 1, resetAt: now + 60_000 });
+      next();
+      return;
+    }
+    bucket.count += 1;
+    if (bucket.count > 40) {
+      res.status(429).json({ error: 'Quá nhiều yêu cầu xác thực, vui lòng thử lại sau 1 phút.' });
+      return;
+    }
+    next();
+  };
 
   // Health & Metadata
   app.get('/api/health', async (_req, res) => {
@@ -80,7 +110,7 @@ export function createApp(db: AppDatabase): Express {
   });
 
   // Authentication & Profile
-  app.post('/api/auth/register', async (req, res) => {
+  app.post('/api/auth/register', authRateGuard, async (req, res) => {
     const email = String(req.body?.email ?? '').trim().toLowerCase();
     const password = String(req.body?.password ?? '');
     const displayName = String(req.body?.displayName ?? '').trim();
@@ -123,7 +153,7 @@ export function createApp(db: AppDatabase): Express {
     });
   });
 
-  app.post('/api/auth/login', async (req, res) => {
+  app.post('/api/auth/login', authRateGuard, async (req, res) => {
     const email = String(req.body?.email ?? '').trim().toLowerCase();
     const password = String(req.body?.password ?? '');
 

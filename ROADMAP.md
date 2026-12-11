@@ -35,6 +35,6 @@ Dự án HanziGo được triển khai tuần tự, kiểm thử và đẩy mã 
 - [x] Xác minh khả năng đóng gói/export bundle cho cả **Android** và **iOS**.
 
 ## Phase 6 — Đảm bảo Chất lượng & Phát hành (Quality & Release)
-- [ ] Kiểm thử tích hợp toàn diện (Unit, API Integration, UI Component, Offline Sync, Build Web/Android/iOS).
-- [ ] Rà soát bảo mật (chống SQL Injection, XSS, kiểm tra rò rỉ bí mật `.env`, bảo vệ mật khẩu `scrypt`).
-- [ ] Hoàn thiện toàn bộ tài liệu kỹ thuật và phát hành lên GitHub Public repository `hanzigo`.
+- [x] Kiểm thử tích hợp toàn diện (Unit, API Integration, UI Component, Offline Sync, Build Web/Android/iOS).
+- [x] Rà soát bảo mật (chống SQL Injection, XSS, kiểm tra rò rỉ bí mật `.env`, bảo vệ mật khẩu `scrypt`, HTTP security headers & rate limiting).
+- [x] Hoàn thiện toàn bộ tài liệu kỹ thuật, thiết lập GitHub Actions CI và phát hành lên GitHub Public repository `hanzigo`.
