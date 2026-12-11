@@ -1,0 +1,24 @@
+{
+  "name": "HanziGo (汉字 Go)",
+  "short_name": "HanziGo",
+  "description": "Learn Chinese. One Step at a Time. Nền tảng học tiếng Trung miễn phí HSK 2.0 & HSK 3.0.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDFB",
+  "theme_color": "#D91E1D",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/branding/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/branding/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

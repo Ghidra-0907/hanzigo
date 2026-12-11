@@ -1,0 +1,24 @@
+{
+  "name": "hanzigo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HanziGo (汉字 Go) — Learn Chinese. One Step at a Time. Nền tảng học tiếng Trung toàn diện trên Web, Android và iOS.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ghidra-0907/hanzigo.git"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @hanzigo/api dev",
+    "dev:web": "pnpm --filter @hanzigo/web dev",
+    "dev:mobile": "pnpm --filter @hanzigo/mobile start",
+    "build": "pnpm --filter @hanzigo/shared build && pnpm --filter @hanzigo/api build && pnpm --filter @hanzigo/web build",
+    "build:mobile": "pnpm --filter @hanzigo/mobile export:check",
+    "test": "pnpm --filter @hanzigo/shared test && pnpm --filter @hanzigo/api test && pnpm --filter @hanzigo/web test",
+    "typecheck": "pnpm -r typecheck",
+    "branding": "powershell -ExecutionPolicy Bypass -File ./scripts/generate-branding.ps1"
+  }
+}
