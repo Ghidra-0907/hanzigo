@@ -17,7 +17,7 @@
     "dev:mobile": "pnpm --filter @hanzigo/mobile start",
     "build": "pnpm --filter @hanzigo/shared build && pnpm --filter @hanzigo/api build && pnpm --filter @hanzigo/web build",
     "build:mobile": "pnpm --filter @hanzigo/mobile export:check",
-    "test": "pnpm --filter @hanzigo/shared test && pnpm --filter @hanzigo/api test && pnpm --filter @hanzigo/web test",
+    "test": "pnpm --filter @hanzigo/shared test && pnpm --filter @hanzigo/api test && pnpm --filter @hanzigo/web test && pnpm --filter @hanzigo/mobile test",
     "typecheck": "pnpm -r typecheck",
     "branding": "powershell -ExecutionPolicy Bypass -File ./scripts/generate-branding.ps1"
   }

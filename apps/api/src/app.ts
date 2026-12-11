@@ -6,6 +6,7 @@ import type { AppDatabase } from './db/database.js';
 import { hashPassword, signAuthToken, verifyAuthToken, verifyPassword } from './auth/crypto.js';
 import { registerCurriculumRoutes } from './routes/curriculumRoutes.js';
 import { registerLearningSystemRoutes } from './routes/learningSystemRoutes.js';
+import { registerOfflineSyncRoutes } from './routes/offlineSyncRoutes.js';
 
 export interface AuthedRequest extends Request {
   userId?: string;
@@ -361,6 +362,7 @@ export function createApp(db: AppDatabase): Express {
 
   registerCurriculumRoutes(app, db);
   registerLearningSystemRoutes(app, db);
+  registerOfflineSyncRoutes(app, db);
 
   return app;
 }

@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "HanziGo",
+    "slug": "hanzigo",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/branding/icon.png",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/branding/splash-light.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFDFB"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hanzigo.app",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "HanziGo sử dụng microphone để bạn ghi âm và đối chiếu giọng đọc trong phần Luyện nói tiếng Trung."
+      },
+      "splash": {
+        "image": "./assets/branding/splash-light.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#FFFDFB",
+        "dark": {
+          "image": "./assets/branding/splash-dark.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#140F10"
+        }
+      }
+    },
+    "android": {
+      "package": "com.hanzigo.app",
+      "permissions": ["RECORD_AUDIO"],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/branding/adaptive-foreground.png",
+        "backgroundImage": "./assets/branding/adaptive-background.png"
+      },
+      "splash": {
+        "image": "./assets/branding/splash-light.png",
+        "resizeMode": "contain",
+        "backgroundColor": "#FFFDFB",
+        "dark": {
+          "image": "./assets/branding/splash-dark.png",
+          "resizeMode": "contain",
+          "backgroundColor": "#140F10"
+        }
+      }
+    },
+    "web": {
+      "favicon": "./assets/branding/favicon.png"
+    },
+    "plugins": ["expo-sqlite"]
+  }
+}

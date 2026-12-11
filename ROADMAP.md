@@ -30,9 +30,9 @@ Dự án HanziGo được triển khai tuần tự, kiểm thử và đẩy mã 
 - [x] Đảm bảo mỗi cấp từ HSK 2 đến HSK 6 đều có đủ **8 phân mục học tập** hoạt động thực tế, không dùng dữ liệu rác hay lorem ipsum.
 
 ## Phase 5 — Mobile (Android & iOS) và Học Offline
-- [ ] Hoàn thiện ứng dụng di động **React Native + Expo** (`apps/mobile`) dùng chung bộ nhận diện thương hiệu và tài nguyên icon/splash.
-- [ ] Triển khai cơ chế tải bài học Offline (`expo-sqlite` trên Mobile, `IndexedDB` + Service Worker trên Web) và đồng bộ 2 chiều xử lý xung đột an toàn.
-- [ ] Xác minh khả năng đóng gói/export bundle cho cả **Android** và **iOS**.
+- [x] Hoàn thiện ứng dụng di động **React Native + Expo** (`apps/mobile`) dùng chung bộ nhận diện thương hiệu và tài nguyên icon/splash.
+- [x] Triển khai cơ chế tải bài học Offline (`expo-sqlite` trên Mobile, `IndexedDB` + Service Worker trên Web) và đồng bộ 2 chiều xử lý xung đột an toàn.
+- [x] Xác minh khả năng đóng gói/export bundle cho cả **Android** và **iOS**.
 
 ## Phase 6 — Đảm bảo Chất lượng & Phát hành (Quality & Release)
 - [ ] Kiểm thử tích hợp toàn diện (Unit, API Integration, UI Component, Offline Sync, Build Web/Android/iOS).

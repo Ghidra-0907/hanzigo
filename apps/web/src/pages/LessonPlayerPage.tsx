@@ -21,6 +21,7 @@ import type {
 } from '@hanzigo/shared';
 import { useApp } from '../context/AppContext';
 import { apiRequest } from '../lib/api';
+import { enqueueOfflineProgress } from '../lib/offlineDb';
 import { BrowserVoiceRecorder, playChineseAudio } from '../lib/audio';
 import { StrokePracticePad, type CharacterPracticeItem } from '../components/StrokePracticePad';
 
@@ -108,14 +109,16 @@ export function LessonPlayerPage() {
     // Always persist locally for Guest/Offline support
     const localRaw = localStorage.getItem('hanzigo_local_progress');
     const localMap = localRaw ? JSON.parse(localRaw) : {};
-    localMap[lessonId] = {
+    const progressRecord = {
       lessonId,
-      status: 'completed',
+      status: 'completed' as const,
       score: score ?? 100,
       timeSpentSec: 180,
       completedAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
+      clientMutationId: `mut_${lessonId}_${Date.now()}`,
     };
+    localMap[lessonId] = progressRecord;
     localStorage.setItem('hanzigo_local_progress', JSON.stringify(localMap));
 
     if (token) {
@@ -123,10 +126,15 @@ export function LessonPlayerPage() {
         `/progress/lessons/${lessonId}`,
         {
           method: 'POST',
-          body: JSON.stringify({ status: 'completed', score: score ?? 100, timeSpentSec: 180 }),
+          body: JSON.stringify(progressRecord),
         },
         token
-      ).catch(() => {});
+      ).catch(() => {
+        // Network offline or sync failure: safely queue in outbox so progress is NEVER lost!
+        enqueueOfflineProgress(progressRecord);
+      });
+    } else {
+      enqueueOfflineProgress(progressRecord);
     }
   };
 

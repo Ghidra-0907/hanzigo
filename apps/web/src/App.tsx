@@ -25,6 +25,15 @@ import { LessonPlayerPage } from './pages/LessonPlayerPage';
 import { DictionaryPage } from './pages/DictionaryPage';
 import { FlashcardsSrsPage } from './pages/FlashcardsSrsPage';
 import { WritingStudioPage } from './pages/WritingStudioPage';
+import {
+  buildSyncBatch,
+  clearSyncedOutbox,
+  getOutboxCount,
+  listOfflinePacks,
+  removeOfflinePack,
+  saveOfflinePack,
+  type StoredOfflinePack,
+} from './lib/offlineDb';
 import { StatsDashboardPage } from './pages/StatsDashboardPage';
 
 function Layout({ children }: { children: React.ReactNode }) {
@@ -413,15 +422,135 @@ function ProfilePage() {
 }
 
 function SettingsPage() {
+  const { hskVersion, token, isOnline } = useApp();
   const [sources, setSources] = useState<Array<Record<string, unknown>>>([]);
+  const [packs, setPacks] = useState<StoredOfflinePack[]>([]);
+  const [downloadingLvl, setDownloadingLvl] = useState<number | null>(null);
+  const [syncMessage, setSyncMessage] = useState<string | null>(null);
+  const [pendingCount, setPendingCount] = useState<number>(() => getOutboxCount());
+
+  const refreshPacks = () => {
+    listOfflinePacks().then(setPacks);
+    setPendingCount(getOutboxCount());
+  };
+
   useEffect(() => {
+    refreshPacks();
     apiRequest<{ sources: Array<Record<string, unknown>> }>('/metadata/sources')
       .then((r) => setSources(r.sources))
       .catch(() => {});
   }, []);
 
+  const handleDownloadPack = async (lvl: number) => {
+    setDownloadingLvl(lvl);
+    setSyncMessage(null);
+    try {
+      const pack = await apiRequest<StoredOfflinePack>(
+        `/offline/packs/${hskVersion}/${lvl}`,
+        {},
+        token
+      );
+      await saveOfflinePack(pack);
+      refreshPacks();
+      setSyncMessage(`Đã tải thành công gói học Offline HSK ${lvl} (Hệ ${hskVersion}) về thiết bị!`);
+    } catch (err) {
+      setSyncMessage(err instanceof Error ? err.message : 'Không thể tải gói Offline.');
+    } finally {
+      setDownloadingLvl(null);
+    }
+  };
+
+  const handleSyncNow = async () => {
+    if (!token) {
+      setSyncMessage('Vui lòng đăng nhập tài khoản để đồng bộ dữ liệu lên đám mây.');
+      return;
+    }
+    try {
+      const batch = buildSyncBatch();
+      const res = await apiRequest<{ syncedAt: string; appliedProgress: number; appliedSrs: number }>(
+        '/sync',
+        { method: 'POST', body: JSON.stringify(batch) },
+        token
+      );
+      clearSyncedOutbox();
+      refreshPacks();
+      setSyncMessage(
+        `Đồng bộ thành công lúc ${new Date(res.syncedAt).toLocaleTimeString('vi-VN')} (${res.appliedProgress} tiến độ, ${res.appliedSrs} thẻ SRS)!`
+      );
+    } catch {
+      setSyncMessage('Đồng bộ tạm hoãn do mất kết nối mạng — tiến độ vẫn được giữ an toàn trong bộ nhớ thiết bị!');
+    }
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+      <div className="card">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+          <div>
+            <h2>Học Offline & Đồng bộ đa thiết bị</h2>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: 4 }}>
+              Tải trọn bộ bài học HSK ({hskVersion}) về thiết bị để học không cần Internet. Hàng đợi chưa đồng bộ: <strong>{pendingCount}</strong> mục.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="btn btn-primary"
+            onClick={handleSyncNow}
+            disabled={!isOnline}
+          >
+            Đồng bộ dữ liệu ngay
+          </button>
+        </div>
+
+        {syncMessage && (
+          <div style={{ marginTop: 12, padding: 12, borderRadius: 10, background: 'var(--brand-red-soft)', fontWeight: 600 }}>
+            {syncMessage}
+          </div>
+        )}
+
+        <div className="card-grid" style={{ marginTop: 16 }}>
+          {[1, 2, 3, 4, 5, 6].map((lvl) => {
+            const packId = `pack_hsk${lvl}_v${hskVersion.replace('.', '')}`;
+            const saved = packs.find((p) => p.packId === packId);
+            return (
+              <div key={lvl} className="card" style={{ background: 'var(--bg-elevated)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8 }}>
+                  <strong>Gói Offline HSK {lvl} ({hskVersion})</strong>
+                  {saved && <span className="badge badge-success">Đã lưu trên máy</span>}
+                </div>
+                <p style={{ fontSize: '0.83rem', color: 'var(--text-secondary)', marginBottom: 12 }}>
+                  {saved
+                    ? `Phiên bản ${saved.datasetVersion} · ${Object.keys(saved.lessonsById).length} bài học đủ 8 kỹ năng`
+                    : 'Bao gồm từ vựng, ngữ pháp, bài đọc, hội thoại, nét chữ và đề kiểm tra.'}
+                </p>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button
+                    type="button"
+                    className="btn btn-outline"
+                    disabled={downloadingLvl === lvl || !isOnline}
+                    onClick={() => handleDownloadPack(lvl)}
+                  >
+                    {downloadingLvl === lvl ? 'Đang tải...' : saved ? 'Cập nhật lại' : 'Tải học Offline'}
+                  </button>
+                  {saved && (
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      onClick={async () => {
+                        await removeOfflinePack(packId);
+                        refreshPacks();
+                      }}
+                    >
+                      Xóa gói
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
       <div className="card">
         <h2>Nguồn dữ liệu & Giấy phép Mở</h2>
         <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: 6 }}>
