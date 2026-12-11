@@ -20,10 +20,10 @@ Dự án HanziGo được triển khai tuần tự, kiểm thử và đẩy mã 
   8. Kiểm tra & Thi thử HSK 1 (Testing — chấm điểm tự động, thống kê điểm mạnh/yếu)
 
 ## Phase 3 — Hệ thống Học tập Thông minh (Learning System)
-- [ ] Hoàn thiện hệ thống **Flashcard** (lật thẻ, âm thanh, đánh dấu thuộc/chưa thuộc, tự tạo bộ thẻ cá nhân).
-- [ ] Hoàn thiện thuật toán **Ôn tập thông minh SRS** (tự động lên lịch, điều chỉnh khoảng cách ôn, theo dõi tỷ lệ ghi nhớ, danh sách ôn hôm nay).
-- [ ] Hoàn thiện **Từ điển thông minh** (tìm chữ Hán, Pinyin có dấu/số/không dấu, nghĩa tiếng Việt, từ liên quan, lịch sử tra cứu & yêu thích).
-- [ ] Hệ thống tạo/phát **Audio** nội bộ kết hợp TTS đa tốc độ và bảng thống kê thời gian học, chuỗi ngày học (streak).
+- [x] Hoàn thiện hệ thống **Flashcard** (lật thẻ, âm thanh, đánh dấu thuộc/chưa thuộc, tự tạo bộ thẻ cá nhân).
+- [x] Hoàn thiện thuật toán **Ôn tập thông minh SRS** (tự động lên lịch, điều chỉnh khoảng cách ôn, theo dõi tỷ lệ ghi nhớ, danh sách ôn hôm nay).
+- [x] Hoàn thiện **Từ điển thông minh** (tìm chữ Hán, Pinyin có dấu/số/không dấu, nghĩa tiếng Việt, từ liên quan, lịch sử tra cứu & yêu thích).
+- [x] Hệ thống tạo/phát **Audio** nội bộ kết hợp TTS đa tốc độ và bảng thống kê thời gian học, chuỗi ngày học (streak).
 
 ## Phase 4 — Mở rộng HSK 2–6 (HSK 2.0 & HSK 3.0)
 - [ ] Mở rộng dữ liệu chuẩn hóa, đã kiểm duyệt cho **HSK 2, HSK 3, HSK 4, HSK 5 và HSK 6** (cùng kiến trúc sẵn sàng cho HSK 7–9).

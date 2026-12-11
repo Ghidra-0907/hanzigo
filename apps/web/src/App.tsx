@@ -2,12 +2,15 @@ import React, { useEffect, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import {
   BookOpen,
+  Brain,
   Compass,
   GraduationCap,
   Home,
   LogIn,
   LogOut,
   Moon,
+  PenTool,
+  Search,
   Settings,
   Sun,
   User,
@@ -19,6 +22,10 @@ import { AppProvider, useApp } from './context/AppContext';
 import { apiRequest, type AuthResponse, type HskLevelCardData } from './lib/api';
 import { LevelDetailPage } from './pages/LevelDetailPage';
 import { LessonPlayerPage } from './pages/LessonPlayerPage';
+import { DictionaryPage } from './pages/DictionaryPage';
+import { FlashcardsSrsPage } from './pages/FlashcardsSrsPage';
+import { WritingStudioPage } from './pages/WritingStudioPage';
+import { StatsDashboardPage } from './pages/StatsDashboardPage';
 
 function Layout({ children }: { children: React.ReactNode }) {
   const { theme, toggleTheme, hskVersion, setHskVersion, user, logout, isOnline } = useApp();
@@ -41,8 +48,17 @@ function Layout({ children }: { children: React.ReactNode }) {
           <NavLink to="/hsk" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
             <GraduationCap size={19} /> Hệ thống HSK
           </NavLink>
+          <NavLink to="/dictionary" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+            <Search size={19} /> Từ điển Trung–Việt
+          </NavLink>
+          <NavLink to="/flashcards" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+            <Brain size={19} /> Flashcard & SRS
+          </NavLink>
+          <NavLink to="/writing" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
+            <PenTool size={19} /> Luyện viết chữ Hán
+          </NavLink>
           <NavLink to="/profile" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
-            <User size={19} /> Hồ sơ & Tiến độ
+            <User size={19} /> Hồ sơ & Thống kê
           </NavLink>
           <NavLink to="/settings" className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}>
             <Settings size={19} /> Cài đặt & Bản quyền
@@ -114,11 +130,14 @@ function Layout({ children }: { children: React.ReactNode }) {
         <NavLink to="/hsk" className={({ isActive }) => `mobile-nav-btn ${isActive ? 'active' : ''}`}>
           <Compass size={20} /> HSK
         </NavLink>
-        <NavLink to="/profile" className={({ isActive }) => `mobile-nav-btn ${isActive ? 'active' : ''}`}>
-          <User size={20} /> Hồ sơ
+        <NavLink to="/dictionary" className={({ isActive }) => `mobile-nav-btn ${isActive ? 'active' : ''}`}>
+          <Search size={20} /> Từ điển
         </NavLink>
-        <NavLink to="/settings" className={({ isActive }) => `mobile-nav-btn ${isActive ? 'active' : ''}`}>
-          <Settings size={20} /> Cài đặt
+        <NavLink to="/flashcards" className={({ isActive }) => `mobile-nav-btn ${isActive ? 'active' : ''}`}>
+          <Brain size={20} /> SRS
+        </NavLink>
+        <NavLink to="/profile" className={({ isActive }) => `mobile-nav-btn ${isActive ? 'active' : ''}`}>
+          <User size={20} /> Tiến độ
         </NavLink>
       </nav>
     </div>
@@ -433,8 +452,11 @@ export function App() {
             <Route path="/hsk" element={<HomePage />} />
             <Route path="/hsk/:level" element={<LevelDetailPage />} />
             <Route path="/lessons/:lessonId" element={<LessonPlayerPage />} />
+            <Route path="/dictionary" element={<DictionaryPage />} />
+            <Route path="/flashcards" element={<FlashcardsSrsPage />} />
+            <Route path="/writing" element={<WritingStudioPage />} />
             <Route path="/auth" element={<AuthPage />} />
-            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/profile" element={<StatsDashboardPage />} />
             <Route path="/settings" element={<SettingsPage />} />
           </Routes>
         </Layout>
