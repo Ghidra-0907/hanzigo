@@ -17,6 +17,8 @@ import {
 import { HSK_SECTION_CATEGORIES } from '@hanzigo/shared';
 import { AppProvider, useApp } from './context/AppContext';
 import { apiRequest, type AuthResponse, type HskLevelCardData } from './lib/api';
+import { LevelDetailPage } from './pages/LevelDetailPage';
+import { LessonPlayerPage } from './pages/LessonPlayerPage';
 
 function Layout({ children }: { children: React.ReactNode }) {
   const { theme, toggleTheme, hskVersion, setHskVersion, user, logout, isOnline } = useApp();
@@ -429,7 +431,8 @@ export function App() {
           <Routes>
             <Route path="/" element={<HomePage />} />
             <Route path="/hsk" element={<HomePage />} />
-            <Route path="/hsk/:level" element={<HskOverviewPage />} />
+            <Route path="/hsk/:level" element={<LevelDetailPage />} />
+            <Route path="/lessons/:lessonId" element={<LessonPlayerPage />} />
             <Route path="/auth" element={<AuthPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/settings" element={<SettingsPage />} />

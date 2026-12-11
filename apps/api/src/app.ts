@@ -4,6 +4,7 @@ import cors from 'cors';
 import { HSK_SECTION_CATEGORIES, type HskLevel, type HskVersion, type UserProfile } from '@hanzigo/shared';
 import type { AppDatabase } from './db/database.js';
 import { hashPassword, signAuthToken, verifyAuthToken, verifyPassword } from './auth/crypto.js';
+import { registerCurriculumRoutes } from './routes/curriculumRoutes.js';
 
 export interface AuthedRequest extends Request {
   userId?: string;
@@ -356,6 +357,8 @@ export function createApp(db: AppDatabase): Express {
       sections,
     });
   });
+
+  registerCurriculumRoutes(app, db);
 
   return app;
 }

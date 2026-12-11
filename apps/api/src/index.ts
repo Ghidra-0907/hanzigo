@@ -1,5 +1,6 @@
 import { createDatabase } from './db/database.js';
 import { seedFoundationMetadata } from './db/seedFoundation.js';
+import { seedHsk1 } from './db/seedCurriculum.js';
 import { createApp } from './app.js';
 
 const PORT = Number(process.env.PORT ?? 4000);
@@ -7,6 +8,7 @@ const PORT = Number(process.env.PORT ?? 4000);
 async function bootstrap() {
   const db = await createDatabase();
   await seedFoundationMetadata(db);
+  await seedHsk1(db);
 
   const app = createApp(db);
   app.listen(PORT, () => {

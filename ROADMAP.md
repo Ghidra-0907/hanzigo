@@ -9,7 +9,7 @@ Dự án HanziGo được triển khai tuần tự, kiểm thử và đẩy mã 
 - [x] Xây dựng hệ thống xác thực tài khoản (Đăng ký, Đăng nhập, Hồ sơ, Chế độ Khách) và khung giao diện nền tảng hỗ trợ Sáng/Tối.
 
 ## Phase 2 — HSK 1 Toàn diện
-- [ ] Biên soạn và kiểm duyệt bộ dữ liệu thực tế cho **HSK 1** (cả chế độ **HSK 2.0** và **HSK 3.0**) với đầy đủ **8 phân mục**:
+- [x] Biên soạn và kiểm duyệt bộ dữ liệu thực tế cho **HSK 1** (cả chế độ **HSK 2.0** và **HSK 3.0**) với đầy đủ **8 phân mục**:
   1. Từ vựng (Vocabulary)
   2. Ngữ pháp (Grammar)
   3. Luyện nghe (Listening — tốc độ phát, ẩn/hiện transcript, điền từ, nghe hiểu)
